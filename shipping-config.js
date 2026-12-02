@@ -70,6 +70,8 @@ export const CATALOG = {
   animaux: { title: 'Boules de Noël — ensemble de 4 animaux', priceCents: 1500, shipClass: 'kit', requireText: false },
   gnomes: { title: 'Gnomes de Noël — ensemble de 4', priceCents: 1500, shipClass: 'kit', requireText: false },
   boite: { title: 'Boîte 6-pack en bois', priceCents: 4500, shipClass: 'box', requireText: false },
+  perso: { title: 'Affiche personnalisée — standard', priceCents: 3000, shipClass: 'poster', requireText: true },
+  perso_corde: { title: 'Affiche personnalisée — avec attaches et corde', priceCents: 3500, shipClass: 'poster', requireText: true },
 };
 
 function moneyToCents(n) {

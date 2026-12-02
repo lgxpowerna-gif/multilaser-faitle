@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<title>Affiche personnalisée en bois de palette – 30 $ | Multilaser Créations</title>
+<meta name="description" content="Affiche en bois de palette revalorisé gravée au laser avec votre texte, à Mont-Laurier. 30 $ standard ou 35 $ avec attaches et corde. Payée en ligne, prête en 7 à 10 jours.">
+<link rel="canonical" href="https://multilaser.faitle.net/affiche-personnalisee.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Multilaser Créations">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Affiche personnalisée en bois de palette – dès 30 $">
+<meta property="og:description" content="Votre texte gravé au laser sur bois de palette revalorisé, à Mont-Laurier. Prête en 7 à 10 jours.">
+<meta property="og:url" content="https://multilaser.faitle.net/affiche-personnalisee.html">
+<meta property="og:image" content="https://multilaser.faitle.net/img/og-multilaser.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shop.css">
+<style>
+.perso-card{border-color:#5a3d1e;background:linear-gradient(180deg,#17130f,#161616)}
+.perso-card .noel-tag{background:#5a3d1e}
+.perso-form{display:grid;gap:8px;margin-top:12px}
+.perso-form label{font-size:14px;color:#ddd;margin-top:6px}
+.perso-form textarea,.perso-form select{width:100%;background:#111;color:#eee;border:1px solid #333;padding:10px;font:inherit}
+.perso-form textarea{min-height:90px}
+.perso-opts{display:grid;gap:8px}
+.perso-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #333;padding:10px;cursor:pointer}
+.perso-opt input{margin-top:4px}
+.perso-opt strong{display:block}
+.perso-list{margin:0 0 10px 18px;color:#c8c8c8;line-height:1.45}
+.perso-err{color:#f88;font-size:14px;display:none}
+.perso-h1{font-family:Oswald,sans-serif;font-size:1.6rem;font-weight:600;margin:0 0 8px}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
+<div class="welcome-banner"><img class="logo" src="https://pub-4bf7dcdcddf74de88d568e3746f0fba4.r2.dev/logo.jpg" alt="Multilaser Créations"></div>
+<header>
+<div class="location" data-i18n="tagline">Revalorisation • Bois récupéré • Fait au Québec</div>
+<div class="nav"><a href="/" data-i18n="sec_phys">Créations en bois à commander</a><a href="/fichiers.html" data-i18n="sec_dig">Fichiers de découpe laser</a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
+</header>
+<div class="container noel" id="affiche-personnalisee">
+<a class="back" href="/#affiche-personnalisee" data-i18n="nav_shop">Boutique</a>
+<div class="noel-card perso-card">
+<div class="noel-img"><img src="https://pub-4bf7dcdcddf74de88d568e3746f0fba4.r2.dev/png/Bienvenue_font_freeSerif.png" alt="Affiche en bois de palette gravée « Bienvenue », avec attaches"><div class="noel-cap">Exemple d’affiche avec attaches</div></div>
+<div class="noel-body">
+<div class="noel-tag">Votre texte, prix fixe</div>
+<h1 class="perso-h1">Affiche personnalisée en bois de palette</h1>
+<p>Bois de palettes revalorisé, gravé au laser à Mont-Laurier avec le texte de votre choix. Idéal pour l’entrée de la maison, le chalet ou un cadeau : « Qu’on est bien chez soi – Bienvenue chez Geneviève &amp; Jim », un nom de famille, une date…</p>
+<ul class="perso-list">
+<li>Sablée et vernie, format rectangle.</li>
+<li>Payée en ligne, prête en 7 à 10 jours.</li>
+<li>Ramassage Mont-Laurier 0 $, ou envoi au Canada au tarif de la province, calculé dans le panier.</li>
+</ul>
+<div class="price">30,00 $ CAD <span style="font-size:.7em;color:#bbb">· 35,00 $ avec attaches et corde</span></div>
+<form class="perso-form" id="persoForm" onsubmit="return addPerso(event)">
+<div class="perso-opts">
+<label class="perso-opt"><input type="radio" name="version" value="perso" checked><span><strong>Standard — 30,00 $</strong>Affiche gravée, sablée et vernie.</span></label>
+<label class="perso-opt"><input type="radio" name="version" value="perso_corde"><span><strong>Avec attaches et corde — 35,00 $</strong>Prête à accrocher.</span></label>
+</div>
+<label for="persoTexte">Texte à graver (une ligne par rangée)</label>
+<textarea id="persoTexte" maxlength="200" required placeholder="Qu’on est bien chez soi&#10;Bienvenue chez Geneviève &amp; Jim"></textarea>
+<div class="hint">200 caractères maximum. Vérifiez l’orthographe : le texte est gravé tel quel.</div>
+<div class="perso-err" id="persoErr">Écrivez le texte à graver.</div>
+<div class="hero-actions"><button class="btn" type="submit">Ajouter au panier</button></div>
+<div class="hint">Paiement sécurisé par Stripe. Le ramassage ou l’envoi se choisit dans le panier. Pour un autre format ou une enseigne commerciale, écrivez à <a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a>.</div>
+</form>
+</div></div></div>
+<footer><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="mailto:multilaser@faitle.net" data-i18n="contact">Contact</a></footer>
+<script src="/shop.js"></script>
+<script src="/cart.js"></script>
+<script>
+function addPerso(e){
+  e.preventDefault();
+  var texte = document.getElementById("persoTexte").value.trim();
+  var err = document.getElementById("persoErr");
+  if(!texte){ err.style.display="block"; return false; }
+  err.style.display="none";
+  var v = document.querySelector('input[name="version"]:checked');
+  var id = v ? v.value : "perso";
+  if(!window.MLCart){ alert("Le panier n’est pas disponible. Écrivez à multilaser@faitle.net."); return false; }
+  var titre = id === "perso_corde" ? "Affiche personnalisée — avec attaches et corde" : "Affiche personnalisée — standard";
+  try { sessionStorage.setItem("ml_pending_order", JSON.stringify({details:{title:titre, shape:"rectangle", ship:"voir le panier (Stripe)", fonte:"", taille:"", texte:texte.slice(0,200), lang:"fr", produit:id}, raster:"", ts:Date.now()})); } catch(x) {}
+  MLCart.add({ id:id, qty:1, meta:{ texte:texte.slice(0,200), shape:"rectangle" } });
+  location.href = "/panier.html";
+  return false;
+}
+</script>
+</body>
+</html>

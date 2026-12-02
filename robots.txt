@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /merci.html
+Disallow: /panier.html
+
+Sitemap: https://multilaser.faitle.net/sitemap.xml
