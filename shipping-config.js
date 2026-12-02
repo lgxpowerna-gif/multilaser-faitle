@@ -16,6 +16,9 @@ export const SHIPPING_META = {
   service: 'DOM.RP',
   fuelSurchargePercent: 39.9,
   kitAloneCad: 5.3,
+  // Règle fixée par Janvier le 18 nov. 2026 : envoi site à prix fixe.
+  flatHeavyCad: 19.99, // affiches en bois de palette et boîtes 6-pack
+  flatKitCad: 5.3, // trousses de 4 boules / gnomes seules
 };
 
 // Poids et dimensions utilisés pour les cotes Postes Canada.
@@ -44,7 +47,8 @@ export const PACKAGES = {
   },
 };
 
-// firstPoster / firstBox / addonHeavy : dollars CAD, avant taxes.
+// Noms des provinces (adresse d'envoi). firstPoster / firstBox / addonHeavy : anciennes cotes
+// Postes Canada du 19 nov. 2026, gardées pour référence seulement — le panier utilise le prix fixe.
 export const PROVINCES = {
   QC: { name: 'Québec', sample: 'J1C 0T5 Sherbrooke', rateCode: 'C06', firstPoster: 23.99, firstBox: 23.99, addonHeavy: 1.99 },
   ON: { name: 'Ontario', sample: 'M5V 2T6 Toronto', rateCode: 'G02', firstPoster: 22.99, firstBox: 22.99, addonHeavy: 2.99 },
@@ -92,8 +96,7 @@ export function computeShipping(items, method, province) {
     return { ok: false, error: 'Choisis le ramassage ou l’envoi au Canada.' };
   }
   const code = String(province || '').toUpperCase();
-  const zone = PROVINCES[code];
-  if (!zone) {
+  if (!PROVINCES[code]) {
     return { ok: false, error: 'Choisis une province ou un territoire du Canada. Pour les États-Unis ou ailleurs, écris à multilaser@faitle.net.' };
   }
 
@@ -110,16 +113,18 @@ export function computeShipping(items, method, province) {
     else if (product.shipClass === 'kit') kits += qty;
   }
 
+  // Prix fixe par commande : 19,99 $ dès qu'il y a au moins une affiche ou une boîte
+  // (les trousses ajoutées voyagent dans le même colis, sans frais de plus) ;
+  // 5,30 $ si la commande ne contient que des trousses en enveloppe.
   const heavy = posters + boxes;
   let shippingCents = 0;
   let label = '';
   if (heavy >= 1) {
-    const first = posters > 0 ? zone.firstPoster : zone.firstBox;
-    shippingCents = moneyToCents(first) + Math.max(0, heavy - 1) * moneyToCents(zone.addonHeavy);
-    label = `Envoi Canada — ${zone.name}`;
+    shippingCents = moneyToCents(SHIPPING_META.flatHeavyCad);
+    label = 'Envoi Canada — prix fixe 19,99 $';
   } else if (kits >= 1) {
-    shippingCents = moneyToCents(SHIPPING_META.kitAloneCad);
-    label = `Envoi Canada — ${zone.name} (trousse en enveloppe)`;
+    shippingCents = moneyToCents(SHIPPING_META.flatKitCad);
+    label = 'Envoi Canada — trousse en enveloppe 5,30 $';
   } else {
     return { ok: false, error: 'Le panier est vide.' };
   }

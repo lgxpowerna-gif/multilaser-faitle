@@ -8,11 +8,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <title>Panier – Multilaser Créations</title>
-<meta name="description" content="Panier MultiLaser Créations. Ramassage à Mont-Laurier ou envoi au Canada selon la province.">
+<meta name="description" content="Panier MultiLaser Créations. Ramassage gratuit à Mont-Laurier ou envoi au Canada à prix fixe (19,99 $, ou 5,30 $ pour des trousses seules).">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/shop.css">
 <style>
 .cart-list{display:grid;gap:12px;margin:0 0 24px}
@@ -36,7 +36,7 @@
 </head>
 <body>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
-<div class="welcome-banner"><img class="logo" src="https://pub-4bf7dcdcddf74de88d568e3746f0fba4.r2.dev/logo.jpg" alt="Multilaser Créations"></div>
+<div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
 <div class="location" data-i18n="tagline">Revalorisation • Bois récupéré • Fait au Québec</div>
 <div class="nav"><a href="/" data-i18n="sec_phys">Créations en bois à commander</a><a href="/fichiers.html" data-i18n="sec_dig">Fichiers de découpe laser</a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
@@ -50,12 +50,12 @@
 <label data-i18n="l_ship">Livraison</label>
 <select id="method">
 <option value="pickup" data-i18n="ship_pk">Ramassage Mont-Laurier — 0 $</option>
-<option value="shipping" data-i18n="cart_ship_ca">Envoi au Canada (selon la province)</option>
+<option value="shipping" data-i18n="cart_ship_ca">Envoi au Canada (prix fixe)</option>
 </select>
 <div id="provWrap" style="display:none;margin-top:12px">
 <label for="province" data-i18n="cart_prov">Province ou territoire</label>
 <select id="province"></select>
-<p class="hint" data-i18n="cart_addr_note">Le tarif d’envoi est celui de la province choisie. L’adresse doit être dans cette province.</p>
+<p class="hint" data-i18n="cart_addr_note">L’adresse d’envoi doit être au Canada, dans la province choisie.</p>
 <div id="addrWrap" style="margin-top:14px">
 <p class="hint" style="margin-bottom:8px;font-weight:600" data-i18n="cart_ship_to">Adresse d’envoi</p>
 <label for="shipName" data-i18n="cart_name">Nom complet</label>
@@ -80,7 +80,7 @@
 <p class="err" id="cartErr"></p>
 <button class="btn" type="button" id="payBtn" data-i18n="cart_pay">Payer avec Stripe</button>
 </div>
-<p class="note" data-i18n="cart_note">Le tarif d’envoi suit la province : un article lourd (affiche ou boîte 6-pack) au tarif de la zone, chaque article lourd de plus en supplément. Les trousses de boules ou de gnomes en enveloppe : 5,30 $ seules, ou 0 $ avec un article lourd.</p>
+<p class="note" data-i18n="cart_note">Envoi au Canada à prix fixe : 19,99 $ par commande dès qu’il y a une affiche ou une boîte 6-pack (les trousses s’ajoutent dans le même colis sans frais). Commande de trousses de boules ou de gnomes seulement : 5,30 $. Ramassage à Mont-Laurier : 0 $.</p>
 </div>
 <footer><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="mailto:multilaser@faitle.net" data-i18n="contact">Contact</a></footer>
 <script src="/shop.js"></script>
