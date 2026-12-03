@@ -16,9 +16,13 @@ export const SHIPPING_META = {
   service: 'DOM.RP',
   fuelSurchargePercent: 39.9,
   kitAloneCad: 5.3,
-  // Règle fixée par Janvier le 18 nov. 2026 : envoi site à prix fixe.
-  flatHeavyCad: 19.99, // affiches en bois de palette et boîtes 6-pack
-  flatKitCad: 5.3, // trousses de 4 boules / gnomes seules
+  // Règle du site : 19,99 $ pour le premier article lourd (affiche ou boîte),
+  // plus 5,00 $ par article lourd de plus (quantités comprises).
+  // Trousses incluses sans frais dès qu'il y a un article lourd ; 5,30 $ si trousses seules.
+  // Ramassage Mont-Laurier : 0 $. (Règle de base 18 nov. 2026, supplément 5 $ le 3 déc. 2026.)
+  flatHeavyCad: 19.99,
+  addonHeavyCad: 5,
+  flatKitCad: 5.3,
 };
 
 // Poids et dimensions utilisés pour les cotes Postes Canada.
@@ -48,7 +52,7 @@ export const PACKAGES = {
 };
 
 // Noms des provinces (adresse d'envoi). firstPoster / firstBox / addonHeavy : anciennes cotes
-// Postes Canada du 19 nov. 2026, gardées pour référence seulement — le panier utilise le prix fixe.
+// Postes Canada du 19 nov. 2026, gardées pour référence seulement — le panier n'utilise plus ces cotes.
 export const PROVINCES = {
   QC: { name: 'Québec', sample: 'J1C 0T5 Sherbrooke', rateCode: 'C06', firstPoster: 23.99, firstBox: 23.99, addonHeavy: 1.99 },
   ON: { name: 'Ontario', sample: 'M5V 2T6 Toronto', rateCode: 'G02', firstPoster: 22.99, firstBox: 22.99, addonHeavy: 2.99 },
@@ -113,15 +117,20 @@ export function computeShipping(items, method, province) {
     else if (product.shipClass === 'kit') kits += qty;
   }
 
-  // Prix fixe par commande : 19,99 $ dès qu'il y a au moins une affiche ou une boîte
-  // (les trousses ajoutées voyagent dans le même colis, sans frais de plus) ;
+  // 19,99 $ pour le premier article lourd (affiche, y compris personnalisée, ou boîte),
+  // plus 5,00 $ par unité lourde de plus (les quantités comptent).
+  // Les trousses voyagent sans frais dès qu'il y a un article lourd ;
   // 5,30 $ si la commande ne contient que des trousses en enveloppe.
   const heavy = posters + boxes;
   let shippingCents = 0;
   let label = '';
   if (heavy >= 1) {
-    shippingCents = moneyToCents(SHIPPING_META.flatHeavyCad);
-    label = 'Envoi Canada — prix fixe 19,99 $';
+    shippingCents = moneyToCents(SHIPPING_META.flatHeavyCad)
+      + Math.max(0, heavy - 1) * moneyToCents(SHIPPING_META.addonHeavyCad);
+    const cad = (shippingCents / 100).toFixed(2).replace('.', ',') + ' $';
+    label = heavy === 1
+      ? `Envoi Canada — ${cad}`
+      : `Envoi Canada — ${cad} (${heavy} articles)`;
   } else if (kits >= 1) {
     shippingCents = moneyToCents(SHIPPING_META.flatKitCad);
     label = 'Envoi Canada — trousse en enveloppe 5,30 $';
