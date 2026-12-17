@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { CATALOG, computeShipping, itemsSubtotalCents, normalizeShippingAddress } from '../shipping-config.js';
+import { SITE_PAUSED, PAUSE_NOTICE } from '../site-config.js';
 
 const json = (status, obj) => new Response(JSON.stringify(obj), {
   status,
@@ -46,6 +47,10 @@ function normalizeItems(raw) {
 }
 
 export async function POST(request) {
+  if (SITE_PAUSED) {
+    return json(503, { error: PAUSE_NOTICE.fr, code: 'site_paused' });
+  }
+
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
     return json(503, {

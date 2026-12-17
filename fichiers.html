@@ -15,6 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Bebas+Neue&family=Black+Ops+One&family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Karumbi&family=Lobster&family=Luckiest+Guy&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Righteous&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Bebas+Neue&family=Black+Ops+One&family=Cinzel:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Karumbi&family=Lobster&family=Luckiest+Guy&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Righteous&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/shop.css">
+<link rel="stylesheet" href="/pause.css">
+<script type="module" src="/pause.js"></script>
 <style>
 .hero{max-width:1100px;margin:0 auto 28px;padding:22px 18px;border:1px solid #2a2a2a;background:#161616;text-align:center}
 .hero h1{font-family:Oswald,sans-serif;font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:.02em}
@@ -59,6 +61,10 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="pause-banner" role="region" aria-label="Activités en pause">
+<p class="pause-brand">MultiLaser Créations</p>
+<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+</div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
@@ -87,8 +93,8 @@
 <p class="dig-dl" data-i18n="cof_dl">Fichier numérique – téléchargement immédiat après le paiement. Rien n’est expédié.</p>
 <p class="dig-lic" data-i18n="cof_lic">Licence : vous pouvez vendre les objets que vous fabriquez. Les fichiers ne peuvent pas être revendus ni partagés. Aucun remboursement après le téléchargement.</p>
 <div class="price">8,00 $ CAD</div>
-<a class="btn" href="https://buy.stripe.com/5kQ8wO61U5cE7wIa2vcfK0s" data-i18n="cof_buy">Acheter le fichier — 8 $</a>
-<div class="hint" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
+<a class="btn order-control" data-stripe-href="https://buy.stripe.com/5kQ8wO61U5cE7wIa2vcfK0s" data-i18n="cof_buy">Acheter le fichier — 8 $</a>
+<div class="hint order-control" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
 </div></div>
 <div class="dig-card" id="presentoir">
 <div class="dig-img"><a href="/img/presentoir-photo-reelle.jpg?v=1" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="/img/o/presentoir-photo-reelle.webp"><img loading="lazy" decoding="async" class="dig-portrait" src="/img/o/presentoir-photo-reelle.jpg" width="900" height="1200" alt="Trois boîtes présentoirs fabriquées avec ces fichiers (photo réelle)"></picture></a><div class="dig-cap" data-i18n="pre_cap1">Présentoirs fabriqués (photo réelle). La gravure n’est pas incluse : le dos des fichiers est uni.</div>
@@ -110,8 +116,8 @@
 <p class="dig-dl" data-i18n="cof_dl">Fichier numérique – téléchargement immédiat après le paiement. Rien n’est expédié.</p>
 <p class="dig-lic" data-i18n="cof_lic">Licence : vous pouvez vendre les objets que vous fabriquez. Les fichiers ne peuvent pas être revendus ni partagés. Aucun remboursement après le téléchargement.</p>
 <div class="price">8,00 $ CAD</div>
-<a class="btn" href="https://buy.stripe.com/14AfZg0HA48A04g2A3cfK0t" data-i18n="pre_buy">Acheter le fichier — 8 $</a>
-<div class="hint" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
+<a class="btn order-control" data-stripe-href="https://buy.stripe.com/14AfZg0HA48A04g2A3cfK0t" data-i18n="pre_buy">Acheter le fichier — 8 $</a>
+<div class="hint order-control" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
 </div></div>
 <div class="dig-card" id="sous-verres-chalet">
 <div class="dig-img"><a href="/img/sous-verres-chalet-apercu.jpg?v=1" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="/img/o/sous-verres-chalet-apercu.webp"><img loading="lazy" decoding="async" src="/img/o/sous-verres-chalet-apercu.jpg" width="900" height="609" alt="Aperçu vectoriel des 6 sous-verres chalet (pas une photo)"></picture></a><div class="dig-cap" data-i18n="dig_apercu">Aperçu (à partir des fichiers, pas une photo)</div></div>
@@ -129,8 +135,8 @@
 <p class="dig-dl" data-i18n="cof_dl">Fichier numérique – téléchargement immédiat après le paiement. Rien n’est expédié.</p>
 <p class="dig-lic" data-i18n="cof_lic">Licence : vous pouvez vendre les objets que vous fabriquez. Les fichiers ne peuvent pas être revendus ni partagés. Aucun remboursement après le téléchargement.</p>
 <div class="price">5,00 $ CAD</div>
-<a class="btn" href="https://buy.stripe.com/7sY8wOgGyawYg3edeHcfK0u" data-i18n="sv_buy">Acheter le fichier — 5 $</a>
-<div class="hint" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
+<a class="btn order-control" data-stripe-href="https://buy.stripe.com/7sY8wOgGyawYg3edeHcfK0u" data-i18n="sv_buy">Acheter le fichier — 5 $</a>
+<div class="hint order-control" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
 </div></div>
 <div class="dig-card" id="affiches-droles">
 <div class="dig-img"><a href="/img/affiches-droles-apercu.jpg?v=1" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="/img/o/affiches-droles-apercu.webp"><img loading="lazy" decoding="async" src="/img/o/affiches-droles-apercu.jpg" width="900" height="700" alt="Aperçu vectoriel des 6 affiches drôles (pas une photo)"></picture></a><div class="dig-cap" data-i18n="dig_apercu">Aperçu (à partir des fichiers, pas une photo)</div></div>
@@ -148,8 +154,8 @@
 <p class="dig-dl" data-i18n="cof_dl">Fichier numérique – téléchargement immédiat après le paiement. Rien n’est expédié.</p>
 <p class="dig-lic" data-i18n="cof_lic">Licence : vous pouvez vendre les objets que vous fabriquez. Les fichiers ne peuvent pas être revendus ni partagés. Aucun remboursement après le téléchargement.</p>
 <div class="price">6,00 $ CAD</div>
-<a class="btn" href="https://buy.stripe.com/dRm14m9e68oQ3gs1vZcfK0v" data-i18n="af_buy">Acheter le fichier — 6 $</a>
-<div class="hint" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
+<a class="btn order-control" data-stripe-href="https://buy.stripe.com/dRm14m9e68oQ3gs1vZcfK0v" data-i18n="af_buy">Acheter le fichier — 6 $</a>
+<div class="hint order-control" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
 </div></div>
 <div class="dig-card" id="boules-noel-fichiers">
 <div class="dig-img"><a href="/img/boules-noel-6-apercu.jpg?v=1" target="_blank" rel="noopener"><picture><source type="image/webp" srcset="/img/o/boules-noel-6-apercu.webp"><img loading="lazy" decoding="async" src="/img/o/boules-noel-6-apercu.jpg" width="900" height="610" alt="Aperçu vectoriel des 6 boules de Noël (pas une photo)"></picture></a><div class="dig-cap" data-i18n="dig_apercu">Aperçu (à partir des fichiers, pas une photo)</div></div>
@@ -167,8 +173,8 @@
 <p class="dig-dl" data-i18n="cof_dl">Fichier numérique – téléchargement immédiat après le paiement. Rien n’est expédié.</p>
 <p class="dig-lic" data-i18n="cof_lic">Licence : vous pouvez vendre les objets que vous fabriquez. Les fichiers ne peuvent pas être revendus ni partagés. Aucun remboursement après le téléchargement.</p>
 <div class="price">5,00 $ CAD</div>
-<a class="btn" href="https://buy.stripe.com/14AaEW75YbB2dV6a2vcfK0w" data-i18n="bn_buy">Acheter le fichier — 5 $</a>
-<div class="hint" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
+<a class="btn order-control" data-stripe-href="https://buy.stripe.com/14AaEW75YbB2dV6a2vcfK0w" data-i18n="bn_buy">Acheter le fichier — 5 $</a>
+<div class="hint order-control" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
 </div></div>
 </div>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeOrder()">
@@ -218,7 +224,7 @@
 <textarea id="cmt" rows="2" maxlength="500"></textarea>
 <div id="cmtMail" style="display:none"><input id="cmtEmail" type="email" data-i18n-placeholder="ph_email" placeholder="Courriel"></div>
 <div class="hint" data-i18n="cmt_note">Une commande avec un commentaire est confirmée par courriel avant le paiement.</div>
-<div class="row"><button class="btn secondary" type="button" onclick="closeOrder()" data-i18n="cancel">Annuler</button><button class="btn" type="button" onclick="goPay()" data-i18n="buy">Ajouter au panier</button></div>
+<div class="row"><button class="btn secondary" type="button" onclick="closeOrder()" data-i18n="cancel">Annuler</button><button class="btn order-control" type="button" onclick="goPay()" data-i18n="buy">Ajouter au panier</button></div>
 </div></div>
 <div class="overlay" id="overlay2" onclick="if(event.target===this)closeSimple()">
 <div class="modal">
@@ -229,7 +235,7 @@
 <textarea id="cmt2" rows="2" maxlength="500"></textarea>
 <div id="cmtMail2" style="display:none"><input id="cmtEmail2" type="email" data-i18n-placeholder="ph_email" placeholder="Courriel"></div>
 <div class="hint" data-i18n="cmt_note">Une commande avec un commentaire est confirmée par courriel avant le paiement.</div>
-<div class="row"><button class="btn secondary" type="button" onclick="closeSimple()" data-i18n="cancel">Annuler</button><button class="btn" type="button" onclick="goSimple()" data-i18n="buy">Ajouter au panier</button></div>
+<div class="row"><button class="btn secondary" type="button" onclick="closeSimple()" data-i18n="cancel">Annuler</button><button class="btn order-control" type="button" onclick="goSimple()" data-i18n="buy">Ajouter au panier</button></div>
 </div></div>
 <footer><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="mailto:multilaser@faitle.net" data-i18n="contact">Contact</a></footer>
 <script src="/shop.js"></script>

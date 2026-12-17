@@ -1,0 +1,41 @@
+/* Visible tant que pause.js n'ajoute pas html.site-open (SITE_PAUSED = false). */
+.pause-banner{
+  position:sticky;
+  top:0;
+  z-index:55;
+  width:100%;
+  box-sizing:border-box;
+  background:#3a2612;
+  color:#fff8ee;
+  border-bottom:3px solid #e0b15a;
+  padding:16px 20px 18px;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.pause-brand{
+  font-family:Oswald,sans-serif;
+  font-size:.78rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#f0c36b;
+  font-weight:600;
+  margin:0 0 4px;
+}
+.pause-banner p{
+  max-width:46rem;
+  margin:0 auto;
+  font-size:1.05rem;
+  line-height:1.45;
+  font-weight:650;
+}
+html.site-open .pause-banner{display:none}
+/* Le sélecteur de langue est fixe : tant que la bannière est affichée,
+   on le remet dans le flux pour qu'il ne couvre pas l'avis. */
+html:not(.site-open) .langs{
+  position:static;
+  width:fit-content;
+  margin:10px 14px 0 auto;
+  z-index:auto;
+}
+/* Cachés jusqu'à confirmation que la boutique est ouverte. */
+html:not(.site-open) .order-control{display:none !important}

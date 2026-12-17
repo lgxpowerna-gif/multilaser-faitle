@@ -16,6 +16,7 @@
     return [item.id, m.texte || '', m.shape || '', m.fonte || '', m.taille || ''].join('|');
   }
   function add(item) {
+    if (window.SITE_PAUSED !== false) return load();
     const items = load();
     const k = lineKey(item);
     const found = items.find((x) => lineKey(x) === k);

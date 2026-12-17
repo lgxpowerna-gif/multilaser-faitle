@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/shop.css">
+<link rel="stylesheet" href="/pause.css">
+<script type="module" src="/pause.js"></script>
 <style>
 .cart-list{display:grid;gap:12px;margin:0 0 24px}
 .cart-line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#161616;border:1px solid #2a2a2a;border-radius:12px;padding:14px 16px}
@@ -35,6 +37,10 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="pause-banner" role="region" aria-label="Activités en pause">
+<p class="pause-brand">MultiLaser Créations</p>
+<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+</div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
@@ -46,7 +52,7 @@
 <div id="cartEmpty" class="cart-empty" hidden data-i18n="cart_empty">Ton panier est vide.</div>
 <div id="cartWrap" hidden>
 <div id="cartList" class="cart-list"></div>
-<div class="ship-box">
+<div class="ship-box order-control">
 <label data-i18n="l_ship">Livraison</label>
 <select id="method">
 <option value="pickup" data-i18n="ship_pk">Ramassage Mont-Laurier — 0 $</option>
@@ -72,15 +78,15 @@
 <p class="hint" data-i18n="cart_intl">États-Unis et ailleurs : <a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a></p>
 </div>
 </div>
-<div class="totals">
+<div class="totals order-control">
 <div><span data-i18n="cart_sub">Sous-total</span><span id="subtotal"></span></div>
 <div><span data-i18n="cart_ship">Livraison</span><span id="shipAmt"></span></div>
 <div class="grand"><span data-i18n="cart_total">Total</span><span id="total"></span></div>
 </div>
 <p class="err" id="cartErr"></p>
-<button class="btn" type="button" id="payBtn" data-i18n="cart_pay">Payer avec Stripe</button>
+<button class="btn order-control" type="button" id="payBtn" data-i18n="cart_pay">Payer avec Stripe</button>
 </div>
-<p class="note" data-i18n="cart_note">Envoi au Canada : 19,99 $ pour la première affiche ou boîte 6-pack, plus 5,00 $ par article lourd de plus (quantités comprises). Les trousses de boules ou de gnomes s’ajoutent dans le même colis sans frais. Commande de trousses seulement : 5,30 $. Ramassage à Mont-Laurier : 0 $.</p>
+<p class="note order-control" data-i18n="cart_note">Envoi au Canada : 19,99 $ pour la première affiche ou boîte 6-pack, plus 5,00 $ par article lourd de plus (quantités comprises). Les trousses de boules ou de gnomes s’ajoutent dans le même colis sans frais. Commande de trousses seulement : 5,30 $. Ramassage à Mont-Laurier : 0 $.</p>
 </div>
 <footer><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="mailto:multilaser@faitle.net" data-i18n="contact">Contact</a></footer>
 <script src="/shop.js"></script>
@@ -168,6 +174,10 @@ function readAddress() {
 }
 
 document.getElementById('payBtn').addEventListener('click', async () => {
+  if (window.SITE_PAUSED !== false) {
+    showErr(window.PAUSE_NOTICE || "Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!");
+    return;
+  }
   showErr('');
   const btn = document.getElementById('payBtn');
   const method = methodEl.value;
