@@ -23,16 +23,17 @@
 <body>
 <div class="pause-banner" role="region" aria-label="Activités en pause">
 <p class="pause-brand">MultiLaser Créations</p>
-<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+<p class="pause-notice" data-pause-notice>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+<p class="pause-links"><a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a></p>
 </div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
 <div class="location" data-i18n="tagline">Revalorisation • Bois récupéré • Fait au Québec</div>
-<div class="nav"><a href="/" data-i18n="sec_phys">Créations en bois à commander</a><a href="/fichiers.html" data-i18n="sec_dig">Fichiers de découpe laser</a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
+<div class="nav"><a href="/"><span class="when-open" data-i18n="sec_phys">Créations en bois à commander</span><span class="when-paused" data-pause-i18n="nav_home">Créations</span></a><a href="/fichiers.html"><span class="when-open" data-i18n="sec_dig">Fichiers de découpe laser</span><span class="when-paused" data-pause-i18n="nav_files">Fichiers</span></a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
 </header>
 <div class="container noel" id="noel">
-<a class="back" href="/#noel" data-i18n="nav_shop">Boutique</a>
+<a class="back" href="/#noel"><span class="when-open" data-i18n="nav_shop">Boutique</span><span class="when-paused" data-pause-i18n="back">Retour aux créations</span></a>
 <div class="noel-card">
 <div class="noel-img"><picture><source type="image/webp" srcset="/img/o/boules-noel.webp"><img decoding="async" src="/img/o/boules-noel.jpg" width="1005" height="290" alt="Boules de Noël gravées au laser : belle année, Lâche pas la patate, Au chalet et Un p’tit café" data-i18n-alt="noel_alt"></picture><div class="noel-cap" data-i18n="noel_cap">Aperçu des motifs (rendu, pas une photo)</div></div>
 <div class="noel-body">

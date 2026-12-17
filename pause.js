@@ -3,6 +3,72 @@ import { SITE_PAUSED, PAUSE_NOTICE } from "./site-config.js";
 window.SITE_PAUSED = SITE_PAUSED;
 window.PAUSE_NOTICE = PAUSE_NOTICE.fr;
 
+const PAUSE_UI = {
+  fr: {
+    kicker: "En pause",
+    notice: PAUSE_NOTICE.fr,
+    lead: "La vitrine reste ouverte. Prenez le temps de regarder les créations gravées au laser, sur bois de palettes revalorisé, faites à Mont-Laurier.",
+    nav_home: "Créations",
+    nav_files: "Fichiers",
+    sec_home: "Créations en bois",
+    back: "Retour aux créations",
+    showroom_back: "← Retour aux créations",
+    cart_title: "Le panier est fermé",
+    cart_cta: "Voir les créations",
+    thanks_back: "Retour aux créations",
+    showroom_home: "Créations",
+  },
+  en: {
+    kicker: "Paused for now",
+    notice: PAUSE_NOTICE.en,
+    lead: "The showcase stays open. Take a look at the laser-engraved pieces, made in Mont-Laurier from reclaimed pallet wood.",
+    nav_home: "Creations",
+    nav_files: "Files",
+    sec_home: "Wood creations",
+    back: "Back to the creations",
+    showroom_back: "← Back to the creations",
+    cart_title: "The cart is closed",
+    cart_cta: "See the creations",
+    thanks_back: "Back to the creations",
+    showroom_home: "Creations",
+  },
+  es: {
+    kicker: "En pausa",
+    notice: PAUSE_NOTICE.es,
+    lead: "La vitrina sigue abierta. Tómese un momento para ver las creaciones grabadas con láser, en madera de palets revalorizada, hechas en Mont-Laurier.",
+    nav_home: "Creaciones",
+    nav_files: "Archivos",
+    sec_home: "Creaciones de madera",
+    back: "Volver a las creaciones",
+    showroom_back: "← Volver a las creaciones",
+    cart_title: "La cesta está cerrada",
+    cart_cta: "Ver las creaciones",
+    thanks_back: "Volver a las creaciones",
+    showroom_home: "Creaciones",
+  },
+};
+
+function pauseLang() {
+  try {
+    const code = localStorage.getItem("ml_lang") || "fr";
+    return PAUSE_UI[code] ? code : "fr";
+  } catch {
+    return "fr";
+  }
+}
+
+function applyPauseCopy(code) {
+  const pack = PAUSE_UI[code] || PAUSE_UI.fr;
+  window.PAUSE_NOTICE = pack.notice;
+  document.querySelectorAll("[data-pause-notice]").forEach((el) => {
+    el.textContent = pack.notice;
+  });
+  document.querySelectorAll("[data-pause-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-pause-i18n");
+    if (pack[key]) el.textContent = pack[key];
+  });
+}
+
 function restoreOrdering() {
   document.documentElement.classList.add("site-open");
   document.querySelectorAll("[data-stripe-href]").forEach((el) => {
@@ -34,5 +100,14 @@ function blockOrdering() {
   }, true);
 }
 
-if (SITE_PAUSED) blockOrdering();
-else restoreOrdering();
+if (SITE_PAUSED) {
+  blockOrdering();
+  applyPauseCopy(pauseLang());
+  const previousSetLang = window.setLang;
+  window.setLang = function (code) {
+    if (typeof previousSetLang === "function") previousSetLang(code);
+    applyPauseCopy(code);
+  };
+} else {
+  restoreOrdering();
+}

@@ -65,23 +65,26 @@
 <body>
 <script>if(location.hash==="#fichiers-laser"||location.hash==="#fichiers-numeriques")location.replace("/fichiers.html"+location.hash);</script>
 <div class="pause-banner" role="region" aria-label="Activités en pause">
+<p class="pause-kicker" data-pause-i18n="kicker">En pause</p>
 <p class="pause-brand">MultiLaser Créations</p>
-<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+<p class="pause-notice" data-pause-notice>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+<p class="pause-lead" data-pause-i18n="lead">La vitrine reste ouverte. Prenez le temps de regarder les créations gravées au laser, sur bois de palettes revalorisé, faites à Mont-Laurier.</p>
+<p class="pause-links"><a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a></p>
 </div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
 <h1 class="site-h1">Affiches et créations en bois recyclé gravées au laser à Mont-Laurier</h1>
 <div class="location" data-i18n="tagline">Revalorisation • Bois récupéré • Fait au Québec</div>
-<div class="nav"><a href="/" data-i18n="sec_phys">Créations en bois à commander</a><a href="/fichiers.html" data-i18n="sec_dig">Fichiers de découpe laser</a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
+<div class="nav"><a href="/"><span class="when-open" data-i18n="sec_phys">Créations en bois à commander</span><span class="when-paused" data-pause-i18n="nav_home">Créations</span></a><a href="/fichiers.html"><span class="when-open" data-i18n="sec_dig">Fichiers de découpe laser</span><span class="when-paused" data-pause-i18n="nav_files">Fichiers</span></a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
 </header>
-<div class="container sec-head" id="produits-physiques"><h2 class="sec-title" data-i18n="sec_phys">Créations en bois à commander</h2></div>
+<div class="container sec-head" id="produits-physiques"><h2 class="sec-title"><span class="when-open" data-i18n="sec_phys">Créations en bois à commander</span><span class="when-paused" data-pause-i18n="sec_home">Créations en bois</span></h2></div>
 <div class="container noel" id="affiche-personnalisee"><div class="noel-card" style="border-color:#5a3d1e;background:linear-gradient(180deg,#17130f,#161616)">
 <div class="noel-img"><a class="noel-frame" href="/affiche-personnalisee.html"><picture><source type="image/webp" srcset="/img/o/Bienvenue_font_freeSerif.webp"><img decoding="async" src="/img/o/Bienvenue_font_freeSerif.png" width="900" height="900" alt="Affiche personnalisée en bois de palette gravée au laser"></picture></a></div>
 <div class="noel-body">
 <div class="noel-tag" style="background:#5a3d1e">Votre texte, prix fixe</div>
 <h2><a href="/affiche-personnalisee.html">Affiche personnalisée en bois de palette</a></h2>
-<p>Votre texte gravé au laser sur bois de palettes revalorisé, sablé et verni : « Bienvenue chez… », un nom de famille, une date. Payée en ligne, prête en 7 à 10 jours.</p>
+<p>Votre texte gravé au laser sur bois de palettes revalorisé, sablé et verni : « Bienvenue chez… », un nom de famille, une date.<span class="shop-copy"> Payée en ligne, prête en 7 à 10 jours.</span></p>
 <div class="price">30,00 $ CAD <span style="font-size:.7em;color:#bbb">· 35,00 $ avec attaches et corde</span></div>
 <div class="hero-actions"><a class="btn order-control" href="/affiche-personnalisee.html">Commander mon affiche</a></div>
 <div class="hint order-control">Ramassage Mont-Laurier 0 $ ou envoi au Canada dès 19,99 $ (5,00 $ par affiche ou boîte de plus). Paiement sécurisé par Stripe.</div>
@@ -141,7 +144,8 @@
 <div class="card"><div class="thumb"><picture><source type="image/webp" srcset="/img/o/SOURIEZ_VOUS_ETES_FILMES.webp"><img loading="lazy" decoding="async" src="/img/o/SOURIEZ_VOUS_ETES_FILMES.png" width="900" height="506" alt=""></picture></div><div class="card-body"><h2 data-i18n="imp_t">Affiche imprimée + sablée + vernie</h2><p data-i18n="imp_d">Bois de palettes revalorisé, série Les parfaitement imparfaits.</p><div class="price">35,00 $ CAD</div><button class="btn order-control" type="button" onclick="openOrder('imprimee')" data-i18n="buy">Ajouter au panier</button></div></div>
 <div class="card"><div class="thumb"><picture><source type="image/webp" srcset="/img/o/Bienvenue_font_freeSerif.webp"><img loading="lazy" decoding="async" src="/img/o/Bienvenue_font_freeSerif.png" width="900" height="900" alt=""></picture></div><div class="card-body"><h2 data-i18n="att_t">Version complète avec attaches</h2><p data-i18n="att_d">Bois de palettes revalorisé, série Les parfaitement imparfaits.</p><div class="price">40,00 $ CAD</div><button class="btn order-control" type="button" onclick="openOrder('complete')" data-i18n="buy">Ajouter au panier</button></div></div>
 <div class="card"><div class="thumb"><picture><source type="image/webp" srcset="/img/o/aimants_frigo_v2.webp"><img loading="lazy" decoding="async" src="/img/o/aimants_frigo_v2.jpg" width="480" height="480" alt=""></picture></div><div class="card-body"><h2 data-i18n="aim_t">Version complète avec aimants au néodyme</h2><p data-i18n="aim_d">Bois de palettes revalorisé, série Les parfaitement imparfaits.</p><div class="price">40,00 $ CAD</div><button class="btn order-control" type="button" onclick="openOrder('aimants')" data-i18n="buy">Ajouter au panier</button></div></div>
-<div class="card" id="sur-mesure"><div class="thumb"><picture><source type="image/webp" srcset="/img/o/cafe_marie.webp"><img loading="lazy" decoding="async" src="/img/o/cafe_marie.png" width="480" height="322" alt=""></picture></div><div class="card-body"><h2 data-i18n="sm_t">Affiche commerciale sur mesure</h2><p data-i18n="sm_d">Prix selon le projet, soumission par courriel. Pose non incluse. Ramassage Mont-Laurier 0 $. Envoi : selon dimensions et poids, confirmé avec la soumission.</p>
+<div class="card" id="sur-mesure"><div class="thumb"><picture><source type="image/webp" srcset="/img/o/cafe_marie.webp"><img loading="lazy" decoding="async" src="/img/o/cafe_marie.png" width="480" height="322" alt=""></picture></div><div class="card-body"><h2 data-i18n="sm_t">Affiche commerciale sur mesure</h2><p class="shop-copy" data-i18n="sm_d">Prix selon le projet, soumission par courriel. Pose non incluse. Ramassage Mont-Laurier 0 $. Envoi : selon dimensions et poids, confirmé avec la soumission.</p>
+<p class="when-paused">Enseigne gravée au laser pour un commerce, sur bois de palettes revalorisé.</p>
 <form class="sm-form order-control" method="POST" data-order-action="https://formsubmit.co/multilaser@faitle.net" onsubmit="return window.SITE_PAUSED===false">
 <input type="hidden" name="_subject" value="Commande sur mesure — Multilaser">
 <input type="hidden" name="_template" value="table">

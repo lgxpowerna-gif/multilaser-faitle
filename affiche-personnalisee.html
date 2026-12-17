@@ -48,16 +48,17 @@
 <body>
 <div class="pause-banner" role="region" aria-label="Activités en pause">
 <p class="pause-brand">MultiLaser Créations</p>
-<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+<p class="pause-notice" data-pause-notice>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+<p class="pause-links"><a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a></p>
 </div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
 <div class="location" data-i18n="tagline">Revalorisation • Bois récupéré • Fait au Québec</div>
-<div class="nav"><a href="/" data-i18n="sec_phys">Créations en bois à commander</a><a href="/fichiers.html" data-i18n="sec_dig">Fichiers de découpe laser</a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
+<div class="nav"><a href="/"><span class="when-open" data-i18n="sec_phys">Créations en bois à commander</span><span class="when-paused" data-pause-i18n="nav_home">Créations</span></a><a href="/fichiers.html"><span class="when-open" data-i18n="sec_dig">Fichiers de découpe laser</span><span class="when-paused" data-pause-i18n="nav_files">Fichiers</span></a><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="/panier.html" id="navCart"><span data-i18n="nav_cart">Panier</span> <span id="cartCount" class="cart-count" hidden></span></a></div>
 </header>
 <div class="container noel" id="affiche-personnalisee">
-<a class="back" href="/#affiche-personnalisee" data-i18n="nav_shop">Boutique</a>
+<a class="back" href="/#affiche-personnalisee"><span class="when-open" data-i18n="nav_shop">Boutique</span><span class="when-paused" data-pause-i18n="back">Retour aux créations</span></a>
 <div class="noel-card perso-card">
 <div class="noel-img"><picture><source type="image/webp" srcset="/img/o/Bienvenue_font_freeSerif.webp"><img decoding="async" src="/img/o/Bienvenue_font_freeSerif.png" width="900" height="900" alt="Affiche en bois de palette gravée « Bienvenue », avec attaches"></picture><div class="noel-cap">Exemple d’affiche avec attaches</div></div>
 <div class="noel-body">
@@ -66,8 +67,8 @@
 <p>Bois de palettes revalorisé, gravé au laser à Mont-Laurier avec le texte de votre choix. Idéal pour l’entrée de la maison, le chalet ou un cadeau : « Qu’on est bien chez soi – Bienvenue au chalet », un nom de famille, une date…</p>
 <ul class="perso-list">
 <li>Sablée et vernie, format rectangle.</li>
-<li>Payée en ligne, prête en 7 à 10 jours.</li>
-<li>Ramassage Mont-Laurier 0 $, ou envoi au Canada : 19,99 $ (5,00 $ par affiche ou boîte de plus).</li>
+<li class="shop-copy">Payée en ligne, prête en 7 à 10 jours.</li>
+<li class="shop-copy">Ramassage Mont-Laurier 0 $, ou envoi au Canada : 19,99 $ (5,00 $ par affiche ou boîte de plus).</li>
 </ul>
 <div class="price">30,00 $ CAD <span style="font-size:.7em;color:#bbb">· 35,00 $ avec attaches et corde</span></div>
 <form class="perso-form order-control" id="persoForm" onsubmit="return addPerso(event)">
