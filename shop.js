@@ -34,7 +34,9 @@ const PRODUCTS = {
   aimants: { titleKey:"aim_t", subKey:"aim_sub", hintKey:"order_hint", requireText:true, stripe:{ pickup:"https://buy.stripe.com/00w00i1LEcF6cR2eiLcfK0Y", ca:"https://buy.stripe.com/7sYaEW0HAbB218kb6zcfK11", us:"https://buy.stripe.com/9B66oG9e6eNe5oA2A3cfK14" } }
 };
 let current = "imprimee";
+function shopClosed(){ return window.SITE_PAUSED !== false; }
 function openOrder(key){
+  if(shopClosed()) return;
   current = key; const p = PRODUCTS[key];
   document.getElementById("mTitle").textContent = t(p.titleKey);
   document.getElementById("mSub").textContent = t(p.subKey);
@@ -108,6 +110,7 @@ function blobToDataURL(blob){
   });
 }
 function postPickup(details){
+  if(shopClosed()) return;
   const f=document.createElement("form");
   f.method="POST";
   f.action="https://formsubmit.co/multilaser@faitle.net";
@@ -161,6 +164,7 @@ function showCartNotice(){
   showCartNotice._t = setTimeout(function(){ el.classList.remove("show"); }, 8000);
 }
 async function goPay(){
+  if(shopClosed()) return;
   const p = PRODUCTS[current];
   const shape = document.getElementById("shape").value;
   const ship = document.getElementById("ship").value;
@@ -197,6 +201,7 @@ const SIMPLE = {
 };
 let simpleCur = "noel";
 function openSimple(key){
+  if(shopClosed()) return;
   simpleCur = key; const p = SIMPLE[key];
   document.getElementById("sTitle").textContent = p.titleKey ? t(p.titleKey) : p.title;
   document.getElementById("sSub").textContent = p.price[lang] || p.price.fr;
@@ -207,6 +212,7 @@ function openSimple(key){
 }
 function closeSimple(){ document.getElementById("overlay2").classList.remove("open"); }
 function goSimple(){
+  if(shopClosed()) return;
   const v = document.getElementById("ship2").value;
   const cm = getCmt("2");
   if(cm===null) return;

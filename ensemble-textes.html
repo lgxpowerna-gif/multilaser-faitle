@@ -15,10 +15,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/shop.css">
+<link rel="stylesheet" href="/pause.css">
+<script type="module" src="/pause.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="pause-banner" role="region" aria-label="Activités en pause">
+<p class="pause-brand">MultiLaser Créations</p>
+<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+</div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
@@ -35,9 +41,9 @@
 <p data-i18n="noel_d">Gravées au laser à Mont-Laurier : « belle année », « Lâche pas la patate », « Au chalet » et « Un p’tit café ». Local et écologique : idéal pour décorer le sapin ou offrir.</p>
 <div class="price">15,00 $ CAD</div>
 <div class="hero-actions">
-<button class="btn" type="button" onclick="openSimple('noel')" data-i18n="buy">Ajouter au panier</button>
+<button class="btn order-control" type="button" onclick="openSimple('noel')" data-i18n="buy">Ajouter au panier</button>
 </div>
-<div class="hint" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
+<div class="hint order-control" data-i18n="noel_pay">Paiement sécurisé par Stripe.</div>
 </div></div></div>
 <div class="overlay" id="overlay2" onclick="if(event.target===this)closeSimple()">
 <div class="modal">
@@ -48,7 +54,7 @@
 <textarea id="cmt2" rows="2" maxlength="500"></textarea>
 <div id="cmtMail2" style="display:none"><input id="cmtEmail2" type="email" data-i18n-placeholder="ph_email" placeholder="Courriel"></div>
 <div class="hint" data-i18n="cmt_note">Une commande avec un commentaire est confirmée par courriel avant le paiement.</div>
-<div class="row"><button class="btn secondary" type="button" onclick="closeSimple()" data-i18n="cancel">Annuler</button><button class="btn" type="button" onclick="goSimple()" data-i18n="buy">Ajouter au panier</button></div>
+<div class="row"><button class="btn secondary" type="button" onclick="closeSimple()" data-i18n="cancel">Annuler</button><button class="btn order-control" type="button" onclick="goSimple()" data-i18n="buy">Ajouter au panier</button></div>
 </div></div>
 <footer><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="mailto:multilaser@faitle.net" data-i18n="contact">Contact</a></footer>
 <script src="/shop.js"></script>

@@ -25,6 +25,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/shop.css">
+<link rel="stylesheet" href="/pause.css">
+<script type="module" src="/pause.js"></script>
 <style>
 .perso-card{border-color:#5a3d1e;background:linear-gradient(180deg,#17130f,#161616)}
 .perso-card .noel-tag{background:#5a3d1e}
@@ -44,6 +46,10 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="pause-banner" role="region" aria-label="Activités en pause">
+<p class="pause-brand">MultiLaser Créations</p>
+<p>Nos activités sont à l'arrêt pour le moment. Nous n'acceptons plus de commandes. Merci à tous pour votre soutien!</p>
+</div>
 <div class="langs"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
 <div class="welcome-banner"><img class="logo" src="/img/logo.jpg" width="360" height="202" fetchpriority="high" alt="Multilaser Créations"></div>
 <header>
@@ -57,24 +63,24 @@
 <div class="noel-body">
 <div class="noel-tag">Votre texte, prix fixe</div>
 <h1 class="perso-h1">Affiche personnalisée en bois de palette</h1>
-<p>Bois de palettes revalorisé, gravé au laser à Mont-Laurier avec le texte de votre choix. Idéal pour l’entrée de la maison, le chalet ou un cadeau : « Qu’on est bien chez soi – Bienvenue chez Geneviève &amp; Jim », un nom de famille, une date…</p>
+<p>Bois de palettes revalorisé, gravé au laser à Mont-Laurier avec le texte de votre choix. Idéal pour l’entrée de la maison, le chalet ou un cadeau : « Qu’on est bien chez soi – Bienvenue au chalet », un nom de famille, une date…</p>
 <ul class="perso-list">
 <li>Sablée et vernie, format rectangle.</li>
 <li>Payée en ligne, prête en 7 à 10 jours.</li>
 <li>Ramassage Mont-Laurier 0 $, ou envoi au Canada : 19,99 $ (5,00 $ par affiche ou boîte de plus).</li>
 </ul>
 <div class="price">30,00 $ CAD <span style="font-size:.7em;color:#bbb">· 35,00 $ avec attaches et corde</span></div>
-<form class="perso-form" id="persoForm" onsubmit="return addPerso(event)">
+<form class="perso-form order-control" id="persoForm" onsubmit="return addPerso(event)">
 <div class="perso-opts">
 <label class="perso-opt"><input type="radio" name="version" value="perso" checked><span><strong>Standard — 30,00 $</strong>Affiche gravée, sablée et vernie.</span></label>
 <label class="perso-opt"><input type="radio" name="version" value="perso_corde"><span><strong>Avec attaches et corde — 35,00 $</strong>Prête à accrocher.</span></label>
 </div>
 <label for="persoTexte">Texte à graver (une ligne par rangée)</label>
-<textarea id="persoTexte" maxlength="200" required placeholder="Qu’on est bien chez soi&#10;Bienvenue chez Geneviève &amp; Jim"></textarea>
+<textarea id="persoTexte" maxlength="200" required placeholder="Qu’on est bien chez soi&#10;Bienvenue au chalet"></textarea>
 <div class="hint">200 caractères maximum. Vérifiez l’orthographe : le texte est gravé tel quel.</div>
 <div class="perso-err" id="persoErr">Écrivez le texte à graver.</div>
-<div class="hero-actions"><button class="btn" type="submit">Ajouter au panier</button></div>
-<div class="hint">Paiement sécurisé par Stripe. Le ramassage ou l’envoi se choisit dans le panier. Pour un autre format ou une enseigne commerciale, écrivez à <a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a>.</div>
+<div class="hero-actions"><button class="btn order-control" type="submit">Ajouter au panier</button></div>
+<div class="hint order-control">Paiement sécurisé par Stripe. Le ramassage ou l’envoi se choisit dans le panier. Pour un autre format ou une enseigne commerciale, écrivez à <a href="mailto:multilaser@faitle.net">multilaser@faitle.net</a>.</div>
 </form>
 </div></div></div>
 <footer><a href="/showroom.html" data-i18n="nav_show">Showroom</a><a href="https://www.youtube.com/@multilasercreations" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/multilasercreat/" target="_blank" rel="noopener">Instagram</a><a href="mailto:multilaser@faitle.net" data-i18n="contact">Contact</a></footer>
@@ -83,6 +89,7 @@
 <script>
 function addPerso(e){
   e.preventDefault();
+  if(window.SITE_PAUSED !== false) return false;
   var texte = document.getElementById("persoTexte").value.trim();
   var err = document.getElementById("persoErr");
   if(!texte){ err.style.display="block"; return false; }
