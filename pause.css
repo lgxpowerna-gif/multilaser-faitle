@@ -1,41 +1,247 @@
-/* Visible tant que pause.js n'ajoute pas html.site-open (SITE_PAUSED = false). */
+/* Vitrine en pause.
+   Tant que pause.js n'ajoute pas html.site-open (SITE_PAUSED = false),
+   la boutique reste dans le HTML mais ne s'affiche pas.
+   html.site-open retire cette couche et rend le magasin tel quel. */
+
 .pause-banner{
-  position:sticky;
-  top:0;
-  z-index:55;
+  position:relative;
+  z-index:2;
+  align-self:stretch;
   width:100%;
   box-sizing:border-box;
-  background:#3a2612;
-  color:#fff8ee;
-  border-bottom:3px solid #e0b15a;
-  padding:16px 20px 18px;
+  background:transparent;
+  color:#f6f1e8;
+  padding:10px 22px 18px;
   text-align:center;
-  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.pause-kicker{
+  font-family:Oswald,"Segoe UI",sans-serif;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#e0b15a;
+  font-weight:600;
+  margin:0 0 8px;
 }
 .pause-brand{
-  font-family:Oswald,sans-serif;
-  font-size:.78rem;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:#f0c36b;
+  font-family:Oswald,"Segoe UI",sans-serif;
+  font-size:clamp(1.35rem,3vw,1.85rem);
+  letter-spacing:.03em;
+  color:#f7f1e6;
   font-weight:600;
-  margin:0 0 4px;
+  margin:0 0 10px;
 }
-.pause-banner p{
-  max-width:46rem;
-  margin:0 auto;
-  font-size:1.05rem;
-  line-height:1.45;
-  font-weight:650;
+.pause-notice{
+  max-width:38rem;
+  margin:0 auto 10px;
+  font-size:1.02rem;
+  line-height:1.5;
+  font-weight:500;
+  color:#f4efe8;
 }
+.pause-lead{
+  max-width:36rem;
+  margin:0 auto 16px;
+  color:#c9bba6;
+  font-size:.95rem;
+  line-height:1.55;
+  font-weight:400;
+}
+.pause-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 20px;
+  margin:0;
+}
+.pause-links a{
+  color:#f0d7a2;
+  text-decoration:none;
+  font-size:.92rem;
+  border-bottom:1px solid rgba(224,177,90,.45);
+  padding-bottom:1px;
+}
+.pause-links a:hover{color:#fff8ee;border-bottom-color:#f0d7a2}
+
 html.site-open .pause-banner{display:none}
-/* Le sélecteur de langue est fixe : tant que la bannière est affichée,
-   on le remet dans le flux pour qu'il ne couvre pas l'avis. */
+
+.when-paused,.pause-standin{display:none}
+html.site-open .when-paused,
+html.site-open .pause-standin{display:none !important}
+
 html:not(.site-open) .langs{
   position:static;
   width:fit-content;
-  margin:10px 14px 0 auto;
+  margin:14px 16px 0 auto;
   z-index:auto;
+  background:transparent;
+  border:0;
+  padding:0;
+  box-shadow:none;
 }
-/* Cachés jusqu'à confirmation que la boutique est ouverte. */
-html:not(.site-open) .order-control{display:none !important}
+
+html:not(.site-open) body:has(.welcome-banner){
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  background:#110e0c;
+}
+html:not(.site-open) body:has(.welcome-banner) > footer{margin-top:auto}
+html:not(.site-open) body:has(.welcome-banner) > *{order:4}
+html:not(.site-open) body:has(.welcome-banner) > .langs{order:1}
+html:not(.site-open) body:has(.welcome-banner) > .welcome-banner{order:2}
+html:not(.site-open) body:has(.welcome-banner) > .pause-banner{order:3}
+html:not(.site-open) body:has(.welcome-banner) .pause-brand{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+
+html:not(.site-open) body{background:#110e0c;color:#f3efe8}
+html:not(.site-open) .welcome-banner{
+  background:transparent;
+  padding:22px 20px 0;
+}
+html:not(.site-open) .logo{
+  width:min(420px,78vw);
+  border-color:#3a2e22;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+html:not(.site-open) header{
+  background:transparent;
+  border-bottom:1px solid #2a231c;
+  padding:4px 20px 16px;
+}
+html:not(.site-open) .site-h1{
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+html:not(.site-open) .location{
+  color:#b7a48c;
+  margin-bottom:12px;
+}
+html:not(.site-open) .nav{gap:6px 22px}
+html:not(.site-open) .nav a{
+  color:#f3eadf;
+  border-bottom-color:transparent;
+  padding:4px 0 3px;
+}
+html:not(.site-open) .nav a:hover{color:#fff;border-bottom-color:#e0b15a}
+
+html:not(.site-open) .order-control,
+html:not(.site-open) #navCart,
+html:not(.site-open) .price,
+html:not(.site-open) .noel-tag,
+html:not(.site-open) #temps-des-fetes,
+html:not(.site-open) .dig-dl,
+html:not(.site-open) .dig-lic,
+html:not(.site-open) .dig-body ul,
+html:not(.site-open) .cart-notice,
+html:not(.site-open) .hero-actions,
+html:not(.site-open) .shop-copy,
+html:not(.site-open) .shop-block,
+html:not(.site-open) .overlay,
+html:not(.site-open) .when-open{display:none !important}
+
+html:not(.site-open) span.when-paused{display:inline !important}
+html:not(.site-open) p.when-paused,
+html:not(.site-open) .pause-standin{display:block !important}
+
+html:not(.site-open) .container{padding-top:20px;padding-bottom:20px}
+html:not(.site-open) .sec-head.container{padding-top:26px;padding-bottom:0}
+html:not(.site-open) .container.noel{padding-top:8px;padding-bottom:8px}
+html:not(.site-open) .noel{margin-bottom:0}
+html:not(.site-open) .sec-title{
+  border-bottom-color:#3a2a1a;
+  font-weight:500;
+}
+html:not(.site-open) .card,
+html:not(.site-open) .noel-card,
+html:not(.site-open) .dig-card{
+  background:#171410 !important;
+  border:1px solid #34291f !important;
+  border-radius:16px;
+  box-shadow:none;
+}
+html:not(.site-open) .noel-card,
+html:not(.site-open) .dig-card{padding:16px;gap:22px}
+html:not(.site-open) .noel-frame{
+  border-color:#2c241c;
+  background:#100e0c;
+  border-radius:10px;
+}
+html:not(.site-open) .noel-img img,
+html:not(.site-open) .dig-img img{border-color:#2c241c;border-radius:10px}
+html:not(.site-open) .card .thumb{
+  height:230px;
+  background:#100e0c;
+}
+html:not(.site-open) .card .thumb img{max-height:206px}
+html:not(.site-open) .card p,
+html:not(.site-open) .noel-body p,
+html:not(.site-open) .dig-body p{color:#cfc3b4}
+html:not(.site-open) .dig-tag{
+  background:transparent;
+  color:#e0b15a;
+  border:1px solid #5a4328;
+  border-radius:999px;
+}
+html:not(.site-open) .noel-body h2,
+html:not(.site-open) .dig-body h2,
+html:not(.site-open) .perso-h1{font-weight:500}
+
+.pause-standin{
+  text-align:center;
+  max-width:36rem;
+  margin:8px auto 12px;
+}
+.pause-standin h1,
+.pause-standin .sec-title{
+  font-family:Oswald,"Segoe UI",sans-serif;
+  font-size:clamp(1.4rem,3vw,1.7rem);
+  font-weight:500;
+  border:0;
+  margin:0;
+  padding:0;
+}
+.pause-standin p{color:#c9bba6;margin-top:8px;line-height:1.5}
+.pause-cta{
+  display:inline-block;
+  margin-top:16px;
+  color:#f0d7a2;
+  text-decoration:none;
+  border-bottom:1px solid rgba(224,177,90,.45);
+  padding-bottom:1px;
+}
+.pause-cta:hover{color:#fff8ee}
+
+html:not(.site-open) footer{
+  border-top:1px solid #2a231c;
+  margin-top:12px;
+}
+html:not(.site-open) footer a{color:#cbbba4}
+html:not(.site-open) footer a:hover{color:#fff8ee}
+
+@media (max-width:760px){
+  .pause-banner{padding:8px 16px 16px}
+  .pause-notice,.pause-lead{font-size:.95rem}
+  html:not(.site-open) .welcome-banner{padding-top:16px}
+  html:not(.site-open) .logo{width:min(300px,78vw)}
+  html:not(.site-open) .card .thumb{height:200px}
+  html:not(.site-open) .card .thumb img{max-height:176px}
+  html:not(.site-open) .nav{gap:8px 16px}
+  html:not(.site-open) header{padding-left:16px;padding-right:16px}
+}

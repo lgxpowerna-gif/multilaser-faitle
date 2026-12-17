@@ -31,11 +31,36 @@ test('notice is on the shop, cart, product and digital pages', () => {
     const html = readFileSync(path.join(root, page), 'utf8');
     assert.ok(html.includes(NOTICE), `${page} missing notice`);
     assert.ok(html.includes('>MultiLaser Créations<'), `${page} missing brand`);
+    assert.ok(html.includes('mailto:multilaser@faitle.net'), `${page} missing email`);
+    assert.ok(html.includes('https://www.instagram.com/multilasercreat/'), `${page} missing Instagram`);
+    assert.ok(html.includes('https://www.youtube.com/@multilasercreations'), `${page} missing YouTube`);
     assert.ok(html.includes('/pause.css'), `${page} missing pause.css`);
     assert.ok(html.includes('/pause.js'), `${page} missing pause.js`);
     assert.equal(html.includes('Geneviève'), false, page);
     assert.equal(/\bJim\b/.test(html), false, page);
   }
+});
+
+test('pause layout hides shop chrome and keeps it for reopening', () => {
+  const css = readFileSync(path.join(root, 'pause.css'), 'utf8');
+  assert.match(css, /html\.site-open \.pause-banner\{display:none\}/);
+  assert.match(css, /html:not\(\.site-open\) #navCart/);
+  assert.match(css, /html:not\(\.site-open\) \.price/);
+  assert.match(css, /html:not\(\.site-open\) \.noel-tag/);
+  assert.match(css, /html:not\(\.site-open\) #temps-des-fetes/);
+  assert.match(css, /html:not\(\.site-open\) \.order-control/);
+  assert.match(css, /html\.site-open \.when-paused/);
+
+  const index = readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(index, /class="when-open" data-i18n="sec_phys"/);
+  assert.match(index, /20,00 \$ CAD/);
+  assert.match(index, /Temps des Fêtes 2026/);
+  assert.match(index, /id="navCart"/);
+
+  const cart = readFileSync(path.join(root, 'panier.html'), 'utf8');
+  assert.match(cart, /class="shop-block"/);
+  assert.match(cart, /id="payBtn"/);
+  assert.match(cart, /data-pause-i18n="cart_title"/);
 });
 
 test('html does not expose a live Stripe Checkout link', () => {
