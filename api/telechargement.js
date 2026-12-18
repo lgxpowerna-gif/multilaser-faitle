@@ -50,10 +50,12 @@ export async function GET(request) {
     const name = zipPath.slice(LOCAL_PREFIX.length);
     if (!/^[A-Za-z0-9._-]+\.zip$/.test(name)) return page(503, 'Fichier temporairement indisponible', '<p>Réessayez dans quelques minutes.</p>' + CONTACT);
     let buf;
-    try { buf = await readFile(new URL('./_zips/' + name, import.meta.url)); } catch (e) {
-      console.error('lecture zip local echouee:', name, e && e.message);
-      return page(503, 'Fichier temporairement indisponible', '<p>Réessayez dans quelques minutes.</p>' + CONTACT);
+    try { buf = await readFile(new URL('./_zips/' + name, import.meta.url)); } catch {
+      try { buf = await readFile(process.cwd() + '/api/_zips/' + name); } catch (e) {
+        console.error('lecture zip local echouee:', name, e && e.message);
+      }
     }
+    if (!buf) return page(503, 'Fichier temporairement indisponible', '<p>Réessayez dans quelques minutes.</p>' + CONTACT);
     return new Response(buf, {
       status: 200,
       headers: {

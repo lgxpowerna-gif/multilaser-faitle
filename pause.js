@@ -11,6 +11,7 @@ const PAUSE_UI = {
     nav_home: "Créations",
     nav_files: "Fichiers",
     digital_note: "Les fichiers numériques restent en vente. Les créations en bois, elles, sont en pause.",
+    digital_notice: "Les créations en bois sont en pause. Les fichiers de découpe laser, eux, restent en vente : téléchargement immédiat après le paiement.",
     sec_home: "Créations en bois",
     back: "Retour aux créations",
     showroom_back: "← Retour aux créations",
@@ -26,6 +27,7 @@ const PAUSE_UI = {
     nav_home: "Creations",
     nav_files: "Files",
     digital_note: "Digital files are still for sale. Wood creations are paused.",
+    digital_notice: "Wood creations are paused. Laser cut files are still for sale: instant download after payment.",
     sec_home: "Wood creations",
     back: "Back to the creations",
     showroom_back: "← Back to the creations",
@@ -41,6 +43,7 @@ const PAUSE_UI = {
     nav_home: "Creaciones",
     nav_files: "Archivos",
     digital_note: "Los archivos digitales siguen a la venta. Las creaciones de madera están en pausa.",
+    digital_notice: "Las creaciones de madera están en pausa. Los archivos de corte láser siguen a la venta: descarga inmediata tras el pago.",
     sec_home: "Creaciones de madera",
     back: "Volver a las creaciones",
     showroom_back: "← Volver a las creaciones",
@@ -67,7 +70,7 @@ function applyPauseCopy(code) {
   const pack = PAUSE_UI[code] || PAUSE_UI.fr;
   window.PAUSE_NOTICE = pack.notice;
   document.querySelectorAll("[data-pause-notice]").forEach((el) => {
-    el.textContent = pack.notice;
+    el.textContent = DIGITAL_PAGE && pack.digital_notice ? pack.digital_notice : pack.notice;
   });
   if (DIGITAL_PAGE && pack.digital_note) {
     document.querySelectorAll("[data-pause-digital]").forEach((el) => {
