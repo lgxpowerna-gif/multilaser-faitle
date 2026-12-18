@@ -13,8 +13,22 @@ export function produits(env = process.env) {
     const zip = (env['ZIP_PATHNAME' + sfx] || '').trim();
     if (/^plink_[A-Za-z0-9]{8,100}$/.test(link) && zip) map.set(link, zip);
   }
+  // 4 nouveaux lots : jumelage fixe (liens de paiement Stripe -> zip livré avec la fonction).
+  for (const [link, zip] of Object.entries(LOCAUX)) {
+    if (!map.has(link)) map.set(link, LOCAL_PREFIX + zip);
+  }
   return map;
 }
+
+// Préfixe des zips livrés avec la fonction (api/_zips/), au lieu du Blob privé.
+export const LOCAL_PREFIX = 'local:';
+
+const LOCAUX = {
+  plink_1UnpH8BkdCjtxhW0maFh7IVh: 'boite-tenons-couvercle_MultiLaser.zip',
+  plink_1UnpHABkdCjtxhW0xJ1XIHuC: 'porte-cles-mural_MultiLaser.zip',
+  plink_1UnpHCBkdCjtxhW0xmFtwtQN: 'boite-6pack_MultiLaser.zip',
+  plink_1UnpHDBkdCjtxhW0GYXZtJmH: 'gnomes-noel-decoupes_MultiLaser.zip',
+};
 
 export function markerPath(sessionId) {
   return `paid/${sessionId}.json`;

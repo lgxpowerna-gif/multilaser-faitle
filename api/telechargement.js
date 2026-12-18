@@ -2,7 +2,8 @@
 // /api/telechargement?session_id=cs_...        -> page avec bouton
 // /api/telechargement?session_id=cs_...&dl=1   -> le fichier zip
 import { get } from '@vercel/blob';
-import { SESSION_RE, markerPath, page, esc, produits } from './_commun.js';
+import { readFile } from 'node:fs/promises';
+import { SESSION_RE, markerPath, page, esc, produits, LOCAL_PREFIX } from './_commun.js';
 
 const CONTACT = '<p>Si vous avez payé et que le problème persiste, écrivez-nous via la page Facebook MultiLaser Créations ou à partir du site, avec votre courriel de reçu Stripe.</p>';
 
@@ -45,6 +46,26 @@ export async function GET(request) {
   }
 
   const zipPath = prods.get(marker.payment_link);
+  if (zipPath.startsWith(LOCAL_PREFIX)) {
+    const name = zipPath.slice(LOCAL_PREFIX.length);
+    if (!/^[A-Za-z0-9._-]+\.zip$/.test(name)) return page(503, 'Fichier temporairement indisponible', '<p>Réessayez dans quelques minutes.</p>' + CONTACT);
+    let buf;
+    try { buf = await readFile(new URL('./_zips/' + name, import.meta.url)); } catch (e) {
+      console.error('lecture zip local echouee:', name, e && e.message);
+      return page(503, 'Fichier temporairement indisponible', '<p>Réessayez dans quelques minutes.</p>' + CONTACT);
+    }
+    return new Response(buf, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/zip',
+        'Content-Disposition': 'attachment; filename="' + name + '"',
+        'Content-Length': String(buf.length),
+        'Cache-Control': 'private, no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Robots-Tag': 'noindex, nofollow',
+      },
+    });
+  }
   const r = await get(zipPath, { access: 'private' });
   if (!r || r.statusCode !== 200) return page(503, 'Fichier temporairement indisponible', '<p>Réessayez dans quelques minutes.</p>' + CONTACT);
   const name = zipPath.split('/').pop();

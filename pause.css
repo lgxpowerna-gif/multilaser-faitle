@@ -245,3 +245,21 @@ html:not(.site-open) footer a:hover{color:#fff8ee}
   html:not(.site-open) .nav{gap:8px 16px}
   html:not(.site-open) header{padding-left:16px;padding-right:16px}
 }
+
+/* Fichiers numériques : en vente même pendant la pause de la boutique physique. */
+.pause-digital-note{display:none}
+html.digital-open .pause-digital-note{
+  display:block;
+  margin:6px auto 0;
+  max-width:720px;
+  padding:0 16px;
+  text-align:center;
+  color:#f0c36b;
+  font-weight:600;
+}
+html.digital-open:not(.site-open) .dig .price,
+html.digital-open:not(.site-open) .dig .dig-dl,
+html.digital-open:not(.site-open) .dig .dig-lic,
+html.digital-open:not(.site-open) .dig .dig-body ul{display:block !important}
+html.digital-open:not(.site-open) .dig a.order-control{display:inline-block !important}
+html.digital-open:not(.site-open) .dig .hint.order-control{display:block !important}
